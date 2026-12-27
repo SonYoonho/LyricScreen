@@ -1,0 +1,22 @@
+LyricScreen — Freeware License
+
+Copyright © 2024–2026 SonYoonho. All rights reserved.
+
+You may download the official LyricScreen application, install it on Macs
+you own or control, and use it free of charge. You may keep a backup and
+share links to the official release page.
+
+This permission covers the application in binary form. It does not grant
+permission to redistribute the application, sell it, modify it, or use or
+distribute its source code or branding. Rights available under applicable
+law are unaffected.
+
+The Homebrew cask has its own license. Third-party components remain
+subject to their respective licenses, including the BSD 3-Clause license
+for mediaremote-adapter. No license to lyrics, recordings, or artwork
+is granted by this notice.
+
+The application is provided as is, without warranties, to the extent
+permitted by law.
+
+Official releases: https://github.com/SonYoonho/homebrew-lyricscreen/releases

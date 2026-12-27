@@ -1,0 +1,55 @@
+{
+  "fill" : {
+    "automatic-gradient" : "display-p3:0.05924,0.01318,0.04039,1.00000"
+  },
+  "groups" : [
+    {
+      "layers" : [
+        {
+          "fill" : {
+            "linear-gradient" : [
+              "display-p3:0.97266,0.83789,0.68408,1.00000",
+              "display-p3:1.00000,0.32459,0.67295,1.00000"
+            ],
+            "orientation" : {
+              "start" : {
+                "x" : 0.4999999999999999,
+                "y" : 0
+              },
+              "stop" : {
+                "x" : 0.5,
+                "y" : 0.7335327133036769
+              }
+            }
+          },
+          "glass" : true,
+          "hidden" : false,
+          "image-name" : "Group 108.svg",
+          "name" : "Group 108",
+          "position" : {
+            "scale" : 0.85,
+            "translation-in-points" : [
+              -0.8013624476169525,
+              -204.3
+            ]
+          }
+        }
+      ],
+      "shadow" : {
+        "kind" : "neutral",
+        "opacity" : 0.5
+      },
+      "specular" : true,
+      "translucency" : {
+        "enabled" : false,
+        "value" : 0.5
+      }
+    }
+  ],
+  "supported-platforms" : {
+    "circles" : [
+      "watchOS"
+    ],
+    "squares" : "shared"
+  }
+}

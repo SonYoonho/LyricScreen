@@ -1,0 +1,536 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		D81240802F7861CF00C22D8D /* MenuBarOverlayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D812407F2F7861CF00C22D8D /* MenuBarOverlayView.swift */; };
+		D8E1209B3035010000000002 /* AlbumBackgroundMotion.swift in Sources */ = {isa = PBXBuildFile; fileRef = D8E1209B3035010000000001 /* AlbumBackgroundMotion.swift */; };
+		D812DA802C5F53B300655FD9 /* LyricScreenApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = D812DA7F2C5F53B300655FD9 /* LyricScreenApp.swift */; };
+		D812DA842C5F53B400655FD9 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = D812DA832C5F53B400655FD9 /* Assets.xcassets */; };
+		D812DA872C5F53B400655FD9 /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = D812DA862C5F53B400655FD9 /* Preview Assets.xcassets */; };
+		D81A31B6301047C3004B2796 /* LyricScreen.icon in Resources */ = {isa = PBXBuildFile; fileRef = D81A31B5301047C3004B2796 /* LyricScreen.icon */; };
+		D84F0E082C820FDC00615B37 /* FloatingWindow.swift in Sources */ = {isa = PBXBuildFile; fileRef = D84F0E072C820FDC00615B37 /* FloatingWindow.swift */; };
+		D84F0E0A2C82153D00615B37 /* Home.swift in Sources */ = {isa = PBXBuildFile; fileRef = D84F0E092C82153D00615B37 /* Home.swift */; };
+		D84F0E0E2C8380B900615B37 /* LyricsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D84F0E0D2C8380B900615B37 /* LyricsView.swift */; };
+		D893222C2CAC12D7001EEABF /* NowPlayingManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = D893222B2CAC12D7001EEABF /* NowPlayingManager.swift */; };
+		D8A9FF7D2C860C5A000374ED /* Modifier+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = D8A9FF7C2C860C5A000374ED /* Modifier+Extension.swift */; };
+		D8AA000000000000000000C1 /* LRCLIBService.swift in Sources */ = {isa = PBXBuildFile; fileRef = D8AA000000000000000000B1 /* LRCLIBService.swift */; };
+		D8AA000000000000000000C2 /* AudioLevelService.swift in Sources */ = {isa = PBXBuildFile; fileRef = D8AA000000000000000000B2 /* AudioLevelService.swift */; };
+		D8AA000000000000000000C3 /* WelcomeAnimation.swift in Sources */ = {isa = PBXBuildFile; fileRef = D8AA000000000000000000B3 /* WelcomeAnimation.swift */; };
+		D8D800022D9BB00100000002 /* DisplayMode.swift in Sources */ = {isa = PBXBuildFile; fileRef = D8D800012D9BB00100000001 /* DisplayMode.swift */; };
+		D8D800042D9BB00100000003 /* AppCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = D8D800032D9BB00100000003 /* AppCoordinator.swift */; };
+		D8D800082D9BB00100000008 /* MenuBarOverlayWindow.swift in Sources */ = {isa = PBXBuildFile; fileRef = D8D800072D9BB00100000007 /* MenuBarOverlayWindow.swift */; };
+		D8D800102D9BB00100000010 /* MenuBarOverlayManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = D8D800092D9BB00100000009 /* MenuBarOverlayManager.swift */; };
+		F2AA00102D9BB00100000010 /* MenuBarIconBounds.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2AA00092D9BB00100000009 /* MenuBarIconBounds.swift */; };
+		D8E41D1F2CB2835B0050E6A5 /* LyricsViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = D8E41D1E2CB2835B0050E6A5 /* LyricsViewModel.swift */; };
+		D8FBBEBE2C5FC5BE009E51E9 /* MediaPlayer.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = D8FBBEB62C5F596F009E51E9 /* MediaPlayer.framework */; };
+		D8FC60B32C79BEAE0042E0CB /* LyricsModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = D8FC60B22C79BEAE0042E0CB /* LyricsModel.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		D812407F2F7861CF00C22D8D /* MenuBarOverlayView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuBarOverlayView.swift; sourceTree = "<group>"; };
+		D8E1209B3035010000000001 /* AlbumBackgroundMotion.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlbumBackgroundMotion.swift; sourceTree = "<group>"; };
+		D812DA7C2C5F53B300655FD9 /* LyricScreen.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = LyricScreen.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		D812DA7F2C5F53B300655FD9 /* LyricScreenApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LyricScreenApp.swift; sourceTree = "<group>"; };
+		D812DA832C5F53B400655FD9 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		D812DA862C5F53B400655FD9 /* Preview Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Preview Assets.xcassets"; sourceTree = "<group>"; };
+		D812DA882C5F53B400655FD9 /* LyricScreen.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = LyricScreen.entitlements; sourceTree = "<group>"; };
+		D81A31B5301047C3004B2796 /* LyricScreen.icon */ = {isa = PBXFileReference; lastKnownFileType = folder.iconcomposer.icon; path = LyricScreen.icon; sourceTree = "<group>"; };
+		D84F0E072C820FDC00615B37 /* FloatingWindow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FloatingWindow.swift; sourceTree = "<group>"; };
+		D84F0E092C82153D00615B37 /* Home.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Home.swift; sourceTree = "<group>"; };
+		D84F0E0D2C8380B900615B37 /* LyricsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LyricsView.swift; sourceTree = "<group>"; };
+		D893222B2CAC12D7001EEABF /* NowPlayingManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NowPlayingManager.swift; sourceTree = "<group>"; };
+		D8A9FF7C2C860C5A000374ED /* Modifier+Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Modifier+Extension.swift"; sourceTree = "<group>"; };
+		D8AA000000000000000000B1 /* LRCLIBService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LRCLIBService.swift; sourceTree = "<group>"; };
+		D8AA000000000000000000B2 /* AudioLevelService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioLevelService.swift; sourceTree = "<group>"; };
+		D8AA000000000000000000B3 /* WelcomeAnimation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WelcomeAnimation.swift; sourceTree = "<group>"; };
+		D8D800012D9BB00100000001 /* DisplayMode.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DisplayMode.swift; sourceTree = "<group>"; };
+		D8D800032D9BB00100000003 /* AppCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppCoordinator.swift; sourceTree = "<group>"; };
+		D8D800072D9BB00100000007 /* MenuBarOverlayWindow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuBarOverlayWindow.swift; sourceTree = "<group>"; };
+		D8D800092D9BB00100000009 /* MenuBarOverlayManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuBarOverlayManager.swift; sourceTree = "<group>"; };
+		F2AA00092D9BB00100000009 /* MenuBarIconBounds.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuBarIconBounds.swift; sourceTree = "<group>"; };
+		D8E41D1E2CB2835B0050E6A5 /* LyricsViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LyricsViewModel.swift; sourceTree = "<group>"; };
+		D8FBBEB62C5F596F009E51E9 /* MediaPlayer.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = MediaPlayer.framework; path = System/Library/Frameworks/MediaPlayer.framework; sourceTree = SDKROOT; };
+		D8FBBEBA2C5F72F4009E51E9 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		D8FC60B22C79BEAE0042E0CB /* LyricsModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LyricsModel.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		D812DA792C5F53B300655FD9 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D8FBBEBE2C5FC5BE009E51E9 /* MediaPlayer.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		D812DA732C5F53B300655FD9 = {
+			isa = PBXGroup;
+			children = (
+				D812DA7E2C5F53B300655FD9 /* LyricScreen */,
+				D812DA7D2C5F53B300655FD9 /* Products */,
+				D8FBBEB52C5F596E009E51E9 /* Frameworks */,
+				D81A31B5301047C3004B2796 /* LyricScreen.icon */,
+			);
+			sourceTree = "<group>";
+		};
+		D812DA7D2C5F53B300655FD9 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				D812DA7C2C5F53B300655FD9 /* LyricScreen.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		D812DA7E2C5F53B300655FD9 /* LyricScreen */ = {
+			isa = PBXGroup;
+			children = (
+				D8A9FFA12C88AB7C000374ED /* Presentation */,
+				D8AA000000000000000000A1 /* App */,
+				D8AA000000000000000000A5 /* Services */,
+				D8AA000000000000000000A6 /* Models */,
+				D8AA000000000000000000A7 /* Support */,
+				D8FBBEBA2C5F72F4009E51E9 /* Info.plist */,
+				D812DA832C5F53B400655FD9 /* Assets.xcassets */,
+				D812DA882C5F53B400655FD9 /* LyricScreen.entitlements */,
+				D812DA852C5F53B400655FD9 /* Preview Content */,
+			);
+			path = LyricScreen;
+			sourceTree = "<group>";
+		};
+		D812DA852C5F53B400655FD9 /* Preview Content */ = {
+			isa = PBXGroup;
+			children = (
+				D812DA862C5F53B400655FD9 /* Preview Assets.xcassets */,
+			);
+			path = "Preview Content";
+			sourceTree = "<group>";
+		};
+		D8A9FFA12C88AB7C000374ED /* Presentation */ = {
+			isa = PBXGroup;
+			children = (
+				D8D800112D9BB00100000011 /* MenuBarOverlay */,
+				D8AA000000000000000000A2 /* FloatingLyrics */,
+				D8AA000000000000000000A3 /* Settings */,
+				D8AA000000000000000000A4 /* Welcome */,
+			);
+			path = Presentation;
+			sourceTree = "<group>";
+		};
+		D8AA000000000000000000A1 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				D812DA7F2C5F53B300655FD9 /* LyricScreenApp.swift */,
+				D8D800032D9BB00100000003 /* AppCoordinator.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		D8AA000000000000000000A2 /* FloatingLyrics */ = {
+			isa = PBXGroup;
+			children = (
+				D84F0E072C820FDC00615B37 /* FloatingWindow.swift */,
+				D84F0E0D2C8380B900615B37 /* LyricsView.swift */,
+				D8E41D1E2CB2835B0050E6A5 /* LyricsViewModel.swift */,
+			);
+			path = FloatingLyrics;
+			sourceTree = "<group>";
+		};
+		D8AA000000000000000000A3 /* Settings */ = {
+			isa = PBXGroup;
+			children = (
+				D84F0E092C82153D00615B37 /* Home.swift */,
+			);
+			path = Settings;
+			sourceTree = "<group>";
+		};
+		D8AA000000000000000000A4 /* Welcome */ = {
+			isa = PBXGroup;
+			children = (
+				D8AA000000000000000000B3 /* WelcomeAnimation.swift */,
+			);
+			path = Welcome;
+			sourceTree = "<group>";
+		};
+		D8AA000000000000000000A5 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				D893222B2CAC12D7001EEABF /* NowPlayingManager.swift */,
+				D8AA000000000000000000B1 /* LRCLIBService.swift */,
+				D8AA000000000000000000B2 /* AudioLevelService.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		D8AA000000000000000000A6 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				D8FC60B22C79BEAE0042E0CB /* LyricsModel.swift */,
+				D8D800012D9BB00100000001 /* DisplayMode.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		D8AA000000000000000000A7 /* Support */ = {
+			isa = PBXGroup;
+			children = (
+				D8A9FF7C2C860C5A000374ED /* Modifier+Extension.swift */,
+			);
+			path = Support;
+			sourceTree = "<group>";
+		};
+		D8D800112D9BB00100000011 /* MenuBarOverlay */ = {
+			isa = PBXGroup;
+			children = (
+				D812407F2F7861CF00C22D8D /* MenuBarOverlayView.swift */,
+				D8E1209B3035010000000001 /* AlbumBackgroundMotion.swift */,
+				D8D800072D9BB00100000007 /* MenuBarOverlayWindow.swift */,
+				D8D800092D9BB00100000009 /* MenuBarOverlayManager.swift */,
+				F2AA00092D9BB00100000009 /* MenuBarIconBounds.swift */,
+			);
+			path = MenuBarOverlay;
+			sourceTree = "<group>";
+		};
+		D8FBBEB52C5F596E009E51E9 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				D8FBBEB62C5F596F009E51E9 /* MediaPlayer.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		D812DA7B2C5F53B300655FD9 /* LyricScreen */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = D812DA8B2C5F53B400655FD9 /* Build configuration list for PBXNativeTarget "LyricScreen" */;
+			buildPhases = (
+				D812DA782C5F53B300655FD9 /* Sources */,
+				D812DA792C5F53B300655FD9 /* Frameworks */,
+				D812DA7A2C5F53B300655FD9 /* Resources */,
+				F2AA00112D9BB00100000011 /* Build media adapter */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = LyricScreen;
+			packageProductDependencies = (
+			);
+			productName = LyricScreen;
+			productReference = D812DA7C2C5F53B300655FD9 /* LyricScreen.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		D812DA742C5F53B300655FD9 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1500;
+				LastUpgradeCheck = 1540;
+				TargetAttributes = {
+					D812DA7B2C5F53B300655FD9 = {
+						CreatedOnToolsVersion = 15.0;
+					};
+				};
+			};
+			buildConfigurationList = D812DA772C5F53B300655FD9 /* Build configuration list for PBXProject "LyricScreen" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = D812DA732C5F53B300655FD9;
+			packageReferences = (
+			);
+			productRefGroup = D812DA7D2C5F53B300655FD9 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				D812DA7B2C5F53B300655FD9 /* LyricScreen */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		D812DA7A2C5F53B300655FD9 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D812DA872C5F53B400655FD9 /* Preview Assets.xcassets in Resources */,
+				D812DA842C5F53B400655FD9 /* Assets.xcassets in Resources */,
+				D81A31B6301047C3004B2796 /* LyricScreen.icon in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		F2AA00112D9BB00100000011 /* Build media adapter */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = ();
+			inputPaths = (
+				"$(SRCROOT)/Scripts/build-media-remote.sh",
+				"$(SRCROOT)/LyricScreen/Vendor/mediaremote-adapter",
+				"$(SRCROOT)/LICENSE",
+			);
+			name = "Build media adapter";
+			outputPaths = (
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/MediaRemoteAdapter",
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/LICENSE",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/bash;
+			shellScript = "/bin/bash \"$SRCROOT/Scripts/build-media-remote.sh\"\n";
+		};
+/* End PBXShellScriptBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		D812DA782C5F53B300655FD9 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D8AA000000000000000000C1 /* LRCLIBService.swift in Sources */,
+				D8AA000000000000000000C2 /* AudioLevelService.swift in Sources */,
+				D8AA000000000000000000C3 /* WelcomeAnimation.swift in Sources */,
+				D8A9FF7D2C860C5A000374ED /* Modifier+Extension.swift in Sources */,
+				D84F0E082C820FDC00615B37 /* FloatingWindow.swift in Sources */,
+				D8FC60B32C79BEAE0042E0CB /* LyricsModel.swift in Sources */,
+				D8E41D1F2CB2835B0050E6A5 /* LyricsViewModel.swift in Sources */,
+				D84F0E0A2C82153D00615B37 /* Home.swift in Sources */,
+				D893222C2CAC12D7001EEABF /* NowPlayingManager.swift in Sources */,
+				D81240802F7861CF00C22D8D /* MenuBarOverlayView.swift in Sources */,
+				D8E1209B3035010000000002 /* AlbumBackgroundMotion.swift in Sources */,
+				D84F0E0E2C8380B900615B37 /* LyricsView.swift in Sources */,
+				D812DA802C5F53B300655FD9 /* LyricScreenApp.swift in Sources */,
+				D8D800022D9BB00100000002 /* DisplayMode.swift in Sources */,
+				D8D800042D9BB00100000003 /* AppCoordinator.swift in Sources */,
+				D8D800082D9BB00100000008 /* MenuBarOverlayWindow.swift in Sources */,
+				D8D800102D9BB00100000010 /* MenuBarOverlayManager.swift in Sources */,
+				F2AA00102D9BB00100000010 /* MenuBarIconBounds.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		D812DA892C5F53B400655FD9 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEAD_CODE_STRIPPING = YES;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		D812DA8A2C5F53B400655FD9 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEAD_CODE_STRIPPING = YES;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+			};
+			name = Release;
+		};
+		D812DA8C2C5F53B400655FD9 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = LyricScreen;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGNING_ALLOWED = NO;
+				CODE_SIGNING_REQUIRED = NO;
+				CODE_SIGN_STYLE = Manual;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 3;
+				DEAD_CODE_STRIPPING = YES;
+				DEVELOPMENT_ASSET_PATHS = "\"LyricScreen/Preview Content\"";
+				ENABLE_HARDENED_RUNTIME = NO;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.music";
+				INFOPLIST_FILE = LyricScreen/Info.plist;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "Copyright © 2024–2026 SonYoonho";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 26.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.yoonho.LyricScreen;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		D812DA8D2C5F53B400655FD9 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = LyricScreen;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = LyricScreen/LyricScreen.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 3;
+				DEAD_CODE_STRIPPING = YES;
+				DEVELOPMENT_ASSET_PATHS = "\"LyricScreen/Preview Content\"";
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.music";
+				INFOPLIST_FILE = LyricScreen/Info.plist;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "Copyright © 2024–2026 SonYoonho";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 26.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.yoonho.LyricScreen;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		D812DA772C5F53B300655FD9 /* Build configuration list for PBXProject "LyricScreen" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				D812DA892C5F53B400655FD9 /* Debug */,
+				D812DA8A2C5F53B400655FD9 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		D812DA8B2C5F53B400655FD9 /* Build configuration list for PBXNativeTarget "LyricScreen" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				D812DA8C2C5F53B400655FD9 /* Debug */,
+				D812DA8D2C5F53B400655FD9 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = D812DA742C5F53B300655FD9 /* Project object */;
+}

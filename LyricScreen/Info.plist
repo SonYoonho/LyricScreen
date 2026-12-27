@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>LSUIElement</key>
+	<true/>
+	<key>NSAppleEventsUsageDescription</key>
+	<string>재생 중인 곡의 정확한 재생 위치를 동기화하기 위해 음악 앱 제어 권한이 필요합니다.</string>
+	<key>NSAppleMusicUsageDescription</key>
+	<string>현재 재생 중인 곡을 감지해 가사를 표시하기 위해 미디어 정보 접근 권한이 필요합니다.</string>
+	<key>NSAppleScriptEnabled</key>
+	<true/>
+	<key>NSAudioCaptureUsageDescription</key>
+	<string>재생 중인 음악의 소리 크기에 맞춰 배경 효과를 반응시키기 위해 시스템 오디오 레벨을 측정합니다.</string>
+</dict>
+</plist>
