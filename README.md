@@ -17,7 +17,7 @@ Requires macOS 26 or later. The same installer works on Apple silicon and Intel 
 
 1. [Download and open the DMG](https://github.com/SonYoonho/LyricScreen/releases/latest/download/LyricScreen.dmg).
 2. Drag LyricScreen to **Applications**, open it, and play a song.
-3. To change the display, click the music note in the menu bar and choose **설정 열기…**.
+3. To change the display, click the LyricScreen icon in the menu bar and choose **설정 열기…**.
 
 <details>
 <summary>Install with Homebrew</summary>

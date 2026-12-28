@@ -148,6 +148,68 @@ final class DockBackgroundWindow: NSPanel {
 }
 
 extension NSScreen {
+    var menuBarOverlayHeight: CGFloat {
+        max(frame.maxY - visibleFrame.maxY, safeAreaInsets.top, 24)
+    }
+
+    var isMenuHiddenInFullscreen: Bool {
+        let presentation = NSApp.currentSystemPresentationOptions
+        let hidesMenu = presentation.contains(.autoHideMenuBar) || presentation.contains(.hideMenuBar)
+        let isFullscreen = presentation.contains(.fullScreen)
+        if NSScreen.screens.count == 1, isFullscreen { return hidesMenu }
+
+        // 시스템 표시 옵션은 활성 앱 기준이라 배치 대상 디스플레이의 창과도 대조한다
+        guard let windows = CGWindowListCopyWindowInfo(.optionOnScreenOnly, kCGNullWindowID) as? [[String: Any]] else {
+            return false
+        }
+        let screenFrame = quartzFrame
+        let mainMenuLevel = Int(CGWindowLevelForKey(.mainMenuWindow))
+        let fullscreenBackdropLevel = Int(CGWindowLevelForKey(.desktopWindow)) + 1
+        let barHeight = menuBarOverlayHeight
+        let frontPID = NSWorkspace.shared.frontmostApplication?.processIdentifier
+        var hasFullscreenBackdrop = false
+        var hasUnnamedBackdrop = false
+        var hasFullscreenAppWindow = false
+        var hasVisibleMenuBar = false
+
+        for window in windows {
+            guard let dictionary = window[kCGWindowBounds as String] as? NSDictionary,
+                  let bounds = CGRect(dictionaryRepresentation: dictionary),
+                  screenFrame.intersects(bounds),
+                  (window[kCGWindowAlpha as String] as? Double ?? 0) > 0 else { continue }
+            let layer = window[kCGWindowLayer as String] as? Int
+            let hasScreenWidth = abs(bounds.minX - screenFrame.minX) <= 2 && abs(bounds.maxX - screenFrame.maxX) <= 2
+
+            if layer == mainMenuLevel, hasScreenWidth,
+               abs(bounds.minY - screenFrame.minY) <= 2, bounds.height <= barHeight + 4 {
+                hasVisibleMenuBar = true
+            }
+
+            guard hasScreenWidth, abs(bounds.maxY - screenFrame.maxY) <= 2,
+                  abs(bounds.minY - screenFrame.minY) <= barHeight + 2 else { continue }
+            if window[kCGWindowOwnerName as String] as? String == "Dock" {
+                if window[kCGWindowName as String] as? String == "Fullscreen Backdrop" {
+                    hasFullscreenBackdrop = true
+                } else if layer == fullscreenBackdropLevel, abs(bounds.minY - screenFrame.minY) <= 2 {
+                    hasUnnamedBackdrop = true
+                }
+            } else if let frontPID, frontPID != getpid(), layer == 0,
+                      window[kCGWindowOwnerPID as String] as? pid_t == frontPID {
+                hasFullscreenAppWindow = true
+            }
+        }
+
+        if isFullscreen, hasFullscreenAppWindow || hasFullscreenBackdrop || hasUnnamedBackdrop { return hidesMenu }
+        // 창 이름이 없으면 Dock 배경 레벨과 활성 앱의 창 크기를 함께 확인한다
+        let matchesFullscreen = hasFullscreenBackdrop || (hasUnnamedBackdrop && hasFullscreenAppWindow)
+        return matchesFullscreen && !hasVisibleMenuBar
+    }
+
+    var quartzFrame: CGRect {
+        let primaryTop = NSScreen.screens.first?.frame.maxY ?? frame.maxY
+        return CGRect(x: frame.minX, y: primaryTop - frame.maxY, width: frame.width, height: frame.height)
+    }
+
     /// 하단 Dock이 예약한 영역 (전체 폭 × Dock 높이). AppKit 좌표(y 위로).
     /// Dock이 하단에 없거나 자동 숨김이면 nil (그 경우 배경을 깔지 않음).
     var bottomDockStrip: CGRect? {
@@ -159,10 +221,15 @@ extension NSScreen {
 
 // MARK: - Space 분리 (데스크탑 전환 생존)
 
-/// Keep the overlay visible across Spaces transitions when SkyLight is available.
-/// Standard AppKit Spaces behaviors do not keep it visible during the transition.
-/// This optional behavior requires a non-sandboxed app and may break on macOS updates.
-/// Related implementation: TheBoredTeam/boring.notch (GPL-3.0).
+/// 창을 전용 고레벨 Space에 넣어 데스크탑 전환 중에도 사라지지 않게 한다.
+///
+/// 공개 API(canJoinAllSpaces·stationary·최상위 레벨)로는 전환 애니메이션 동안 창이
+/// 함께 사라진다 — 전 조합 실측으로 확인. Alcove·boring.notch가 쓰는 SkyLight
+/// 비공개 API 기법으로, 앱 전용 관리 Space를 하나 만들어 항상 표시 상태로 두고
+/// 오버레이 창을 그 Space로 이동시킨다 (SkyLightWindow 패키지의 순서 그대로).
+///
+/// App Sandbox가 켜져 있으면 WindowServer가 이 호출을 거부하므로 샌드박스 비활성 필요.
+/// 심볼 조회·호출이 실패하면 아무것도 하지 않는다 (기존 동작 유지).
 enum SpaceDetachment {
     private typealias MainConnectionIDFn = @convention(c) () -> Int32
     private typealias SpaceCreateFn = @convention(c) (Int32, Int32, Int32) -> UInt64

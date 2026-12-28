@@ -9,24 +9,22 @@ struct LyricScreenApp: App {
 
     var body: some Scene {
         // 메뉴바 상시 아이콘 — 백그라운드 앱의 진입점(설정 열기 / 종료)
-        MenuBarExtra {
+        MenuBarExtra("LyricScreen", image: "MenuBarIcon") {
             MenuBarCommands(lyricViewModel: coordinator.lyricViewModel)
-        } label: {
-            Image(systemName: "music.note")
         }
 
-        // 설정 창 (메뉴바 → 설정 열기)
+        // 평소에는 메뉴바에 머물고 사용자가 설정을 열 때만 창을 띄운다
         // Settings 씬은 타이틀바 밴드·크기 재조정을 강제하므로,
-        // 크롬을 완전히 제어할 수 있는 일반 Window를 사용한다.
+        // 크롬을 완전히 제어할 수 있는 일반 Window(.hiddenTitleBar)를 사용한다.
         Window("LyricScreen 설정", id: "settings") {
             Home(coordinator: coordinator)
                 .background(SettingsWindowConfigurator())
         }
         .defaultSize(width: 660, height: 610)
         .windowResizability(.contentMinSize)
-        .windowToolbarStyle(.unified)
+        .windowToolbarStyle(.unified)         // 시스템 설정/Alcove식 통합 툴바 (신호등 위치·반투명 사이드바)
         .defaultPosition(.center)
-        .defaultLaunchBehavior(.suppressed)   // 앱 시작 시 자동으로 열리지 않음
+        .defaultLaunchBehavior(.suppressed)
         .restorationBehavior(.disabled)       // 재실행 시 복원되지 않음
     }
 }
@@ -81,41 +79,33 @@ private func settingsWindow() -> NSWindow? {
 /// 설정 창이 열려 있는 동안에만 Dock 아이콘(.regular)을 표시하고,
 /// 창이 닫히면 .accessory(백그라운드)로 되돌린다.
 private struct SettingsWindowConfigurator: NSViewRepresentable {
-    func makeCoordinator() -> Coordinator { Coordinator() }
+    func makeNSView(context: Context) -> WindowAttachment { WindowAttachment() }
 
-    func makeNSView(context: Context) -> NSView {
-        let view = NSView()
-        DispatchQueue.main.async {
-            guard let window = view.window else { return }
+    func updateNSView(_ nsView: WindowAttachment, context: Context) {}
 
-            // 설정 창 등장 → Dock 아이콘 표시 + 앞으로 가져오기
-            NSApp.setActivationPolicy(.regular)
-            NSApp.activate()
+    final class WindowAttachment: NSView {
+        private weak var configuredWindow: NSWindow?
 
-            window.center()
-            window.makeKeyAndOrderFront(nil)
+        override func viewDidMoveToWindow() {
+            super.viewDidMoveToWindow()
+            guard let window, configuredWindow !== window else { return }
+            NotificationCenter.default.removeObserver(self)
+            configuredWindow = window
+            NotificationCenter.default.addObserver(self, selector: #selector(windowWillClose(_:)),
+                                                   name: NSWindow.willCloseNotification, object: window)
 
-            // 창 닫힘 → Dock 아이콘 숨김 (앱은 백그라운드로 계속 실행)
-            context.coordinator.closeObserver = NotificationCenter.default.addObserver(
-                forName: NSWindow.willCloseNotification,
-                object: window,
-                queue: .main
-            ) { _ in
-                NSApp.setActivationPolicy(.accessory)
+            DispatchQueue.main.async { [weak self, weak window] in
+                guard let self, let window, self.window === window,
+                      self.configuredWindow === window else { return }
+                NSApp.setActivationPolicy(.regular)
+                NSApp.activate()
+                window.makeKeyAndOrderFront(nil)
             }
         }
-        return view
-    }
 
-    func updateNSView(_ nsView: NSView, context: Context) {}
-
-    static func dismantleNSView(_ nsView: NSView, coordinator: Coordinator) {
-        if let observer = coordinator.closeObserver {
-            NotificationCenter.default.removeObserver(observer)
+        @objc private func windowWillClose(_ notification: Notification) {
+            configuredWindow = nil
+            NSApp.setActivationPolicy(.accessory)
         }
-    }
-
-    final class Coordinator {
-        var closeObserver: NSObjectProtocol?
     }
 }

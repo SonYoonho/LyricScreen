@@ -91,8 +91,8 @@ final class AppCoordinator: ObservableObject {
 
     init() {
         // UserDefaults에서 저장된 값 복원
-        let savedMode = UserDefaults.standard.string(forKey: SettingsKey.displayMode) ?? DisplayMode.floatingView.rawValue
-        self.currentDisplayMode = DisplayMode(rawValue: savedMode) ?? .floatingView
+        self.currentDisplayMode = UserDefaults.standard.string(forKey: SettingsKey.displayMode)
+            .flatMap(DisplayMode.init(rawValue:)) ?? .menuBarOverlay
 
         self.currentLyricPlacement = Self.restorePlacement()
 
@@ -113,26 +113,25 @@ final class AppCoordinator: ObservableObject {
         }
     }
 
-    /// 앱 시작 시퀀스: 오버레이 모드면 웰컴 애니메이션을 먼저 재생하고,
-    /// 끝나는 시점(핸드오프)에 재생 중일 때만 오버레이를 띄운다.
     private func startUp() {
         observePlayback()
 
-        switch currentDisplayMode {
-        case .floatingView:
+        guard currentDisplayMode == .menuBarOverlay, !isOverlayGateOpen,
+              !NSWorkspace.shared.accessibilityDisplayShouldReduceMotion else {
             isOverlayGateOpen = true
-            applyDisplayMode()
+            applyDisplayMode(isAppLaunch: true)
             syncDockBackground()
-
-        case .menuBarOverlay:
-            floatingPanelManager.hide()
-            welcomeController.play(on: overlayTargetScreen.screen) { [weak self] in
-                guard let self else { return }
-                self.isOverlayGateOpen = true
-                self.syncOverlayVisibility()
-                self.syncDockBackground()
-            }
+            return
         }
+        welcomeController.play(on: overlayTargetScreen.screen) { [weak self] in
+            self?.finishWelcome()
+        }
+    }
+
+    private func finishWelcome() {
+        isOverlayGateOpen = true
+        syncOverlayVisibility()
+        syncDockBackground()
     }
 
     /// 재생 상태에 따라 오버레이 표시/숨김 동기화
@@ -230,11 +229,13 @@ final class AppCoordinator: ObservableObject {
         NSApp.activate()
     }
 
-    private func applyDisplayMode() {
+    private func applyDisplayMode(isAppLaunch: Bool = false) {
         switch currentDisplayMode {
         case .floatingView:
+            welcomeController.cancel()
+            if !isOverlayGateOpen { finishWelcome() }
             menuBarOverlayManager.hide()
-            floatingPanelManager.show(viewModel: lyricViewModel)
+            floatingPanelManager.show(viewModel: lyricViewModel, isAppLaunch: isAppLaunch)
 
         case .menuBarOverlay:
             floatingPanelManager.hide()

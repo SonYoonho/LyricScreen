@@ -7,13 +7,14 @@ import ApplicationServices
 enum MenuBarIconBounds {
     // 화면마다 원점이 다르므로 오른쪽 끝에서부터의 거리로 계산
     static func reservedWidth(in bar: CGRect, icons: [CGRect], fallback: CGFloat) -> CGFloat {
-        let edge = icons.lazy.filter {
+        let firstIconX = icons.lazy.filter {
             $0.width >= 8 && $0.width < 500 && $0.height >= 10 && $0.height <= bar.height + 4
                 && bar.contains(CGPoint(x: $0.midX, y: $0.midY))
-                && $0.midX >= bar.midX
+                && $0.width < bar.width * 0.5
         }.map(\.minX).min()
-        let width = edge.map { bar.maxX - $0 + 12 } ?? fallback
-        return min(max(width, 0), bar.width * 0.55).rounded(.up)
+        // 목록에 아이콘 일부만 들어올 수 있어 감지 결과로 안전 여백을 줄이지 않는다
+        let measured = firstIconX.map { bar.maxX - $0 + 12 } ?? 0
+        return min(ceil(max(fallback, measured)), max(bar.width - 1, 0))
     }
 
     static func read(apps: [pid_t]) -> [CGRect] {
