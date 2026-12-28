@@ -38,19 +38,29 @@ final class WelcomeAnimationController {
         let menuBarHeight = max(screen.frame.maxY - screen.visibleFrame.maxY, 24)
         let rootView = WelcomeAnimationView(
             menuBarHeight: menuBarHeight,
-            onHandoff: onHandoff,
-            onDone: { [weak self] in
-                self?.window?.close()
-                self?.window = nil
+            onHandoff: { [weak self, weak panel] in
+                guard let panel, self?.window === panel else { return }
+                onHandoff()
+            },
+            onDone: { [weak self, weak panel] in
+                guard let panel, self?.window === panel else { return }
+                self?.cancel()
             }
         )
 
+        self.window = panel
         panel.contentView = NSHostingView(rootView: rootView)
         panel.setFrame(screen.frame, display: true)
         panel.orderFrontRegardless()
         // 웰컴 재생 중 데스크탑 전환에도 유지되도록 Space에서 분리 (실패 시 무해)
         SpaceDetachment.detach(panel)
-        self.window = panel
+    }
+
+    func cancel() {
+        let panel = window
+        window = nil
+        panel?.contentView = nil
+        panel?.close()
     }
 }
 

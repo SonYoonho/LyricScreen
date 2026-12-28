@@ -12,10 +12,13 @@ final class MenuBarOverlayManager {
 
     private var screenObserver: Any?
     private var spaceObserver: Any?
+    private var presentationObserver: NSKeyValueObservation?
+    private var spaceRecheck: DispatchWorkItem?
     private weak var lyricViewModel: LyricViewModel?
 
     /// 뷰에 주입하는 레이아웃 값 — rootView 교체 없이 값만 갱신해 뷰 내부 @State를 보존
     private let layoutModel = OverlayLayoutModel()
+    private var preferredPlacement: LyricPlacement = .right
     private var currentTargetScreen: OverlayScreen = .builtIn
 
     private var iconRects: [CGRect] = []
@@ -26,12 +29,17 @@ final class MenuBarOverlayManager {
         UserDefaults.standard.object(forKey: SettingsKey.fullLyricsAutoFit) as? Bool ?? SettingsDefault.fullLyricsAutoFit
     }
     private var fallbackWidth: Double {
-        UserDefaults.standard.object(forKey: SettingsKey.iconFallbackWidth) as? Double ?? SettingsDefault.iconFallbackWidth
+        max(UserDefaults.standard.double(forKey: SettingsKey.iconFallbackWidth), SettingsDefault.iconFallbackWidth)
+    }
+    private var fillsHiddenFullscreen: Bool {
+        UserDefaults.standard.object(forKey: SettingsKey.fillWhenFullscreenMenuHidden) as? Bool
+            ?? SettingsDefault.fillWhenFullscreenMenuHidden
     }
 
     private struct IconSettings: Equatable {
         let enabled: Bool
         let width: Double
+        let fillsHiddenFullscreen: Bool
     }
 
     private func watchIconSettings() {
@@ -39,18 +47,18 @@ final class MenuBarOverlayManager {
             .receive(on: DispatchQueue.main)
             .compactMap { [weak self] _ -> IconSettings? in
                 guard let self else { return nil }
-                return IconSettings(enabled: self.autoFit, width: self.fallbackWidth)
+                return IconSettings(enabled: self.autoFit, width: self.fallbackWidth,
+                                    fillsHiddenFullscreen: self.fillsHiddenFullscreen)
             }
             .removeDuplicates()
             .sink { [weak self] _ in
-                self?.configureIconScan()
-                self?.resizeFullFrame()
+                self?.refreshSpaceLayout()
             }
         configureIconScan()
     }
 
     private func configureIconScan() {
-        guard layoutModel.placement.isFull, autoFit else {
+        guard layoutModel.placement.isFull, autoFit, !layoutModel.fillsHiddenFullscreen else {
             iconTimer = nil
             scanID = nil
             iconRects = []
@@ -75,15 +83,42 @@ final class MenuBarOverlayManager {
                 guard let self, self.scanID == id else { return }
                 self.scanID = nil
                 self.iconRects = rects
-                self.resizeFullFrame()
+                self.resizeWindow()
             }
         }
     }
 
-    private func resizeFullFrame() {
-        guard layoutModel.placement.isFull, let window = lyricWindow,
-              let frame = calculateFullFrame(), window.frame != frame else { return }
+    private func resizeWindow(immediately: Bool = false) {
+        guard let window = lyricWindow,
+              let frame = calculateFrame(for: layoutModel.placement) else { return }
+        if layoutModel.menuBarHeight != frame.height { layoutModel.menuBarHeight = frame.height }
+        guard window.frame != frame else { return }
+        if immediately {
+            window.setFrame(frame, display: true)
+            window.setupTrackingArea()
+            return
+        }
         animateFrame(window, to: frame)
+    }
+
+    private func updateEffectivePlacement() {
+        let fills: Bool
+        if fillsHiddenFullscreen, let screen = currentTargetScreen.screen {
+            fills = screen.isMenuHiddenInFullscreen
+        } else {
+            fills = false
+        }
+        if layoutModel.fillsHiddenFullscreen != fills { layoutModel.fillsHiddenFullscreen = fills }
+        let placement = fills ? .full : preferredPlacement
+        if layoutModel.placement != placement { layoutModel.placement = placement }
+    }
+
+    private func refreshSpaceLayout(immediately: Bool = false) {
+        let wasFillingFullscreen = layoutModel.fillsHiddenFullscreen
+        updateEffectivePlacement()
+        configureIconScan()
+        // 전체 화면에서 나오는 순간에는 창을 먼저 줄여 아이콘 위를 지나가지 않게 한다
+        resizeWindow(immediately: immediately || (wasFillingFullscreen && !layoutModel.fillsHiddenFullscreen))
     }
 
     /// 오버레이를 표시합니다 (전체 재구성)
@@ -94,7 +129,7 @@ final class MenuBarOverlayManager {
         targetScreen: OverlayScreen = .builtIn
     ) {
         self.lyricViewModel = lyricViewModel
-        layoutModel.placement = placement
+        preferredPlacement = placement
         layoutModel.alignment = alignment
         self.currentTargetScreen = targetScreen
         rebuildWindow()
@@ -102,19 +137,12 @@ final class MenuBarOverlayManager {
 
     /// 배치·정렬 변경 시 기존 창과 가사 상태를 유지
     func update(placement: LyricPlacement, alignment: LyricAlignment) {
-        guard layoutModel.placement != placement || layoutModel.alignment != alignment else { return }
-        layoutModel.placement = placement
+        guard preferredPlacement != placement || layoutModel.alignment != alignment else { return }
+        preferredPlacement = placement
         layoutModel.alignment = alignment
-
-        if lyricWindow != nil { configureIconScan() }
         // 숨겨진 상태에서는 설정만 보관하고 다음 표시 시 적용
-        guard let window = lyricWindow,
-              let frame = calculateFrame(for: placement) else { return }
-
-        layoutModel.menuBarHeight = frame.height
-
-        guard window.frame != frame else { return }
-        animateFrame(window, to: frame)
+        guard lyricWindow != nil else { return }
+        refreshSpaceLayout()
     }
 
     private func animateFrame(_ window: MenuBarOverlayWindow, to frame: NSRect) {
@@ -132,8 +160,9 @@ final class MenuBarOverlayManager {
     private func rebuildWindow() {
         hide()
 
-        guard let viewModel = lyricViewModel,
-              let frame = calculateFrame(for: layoutModel.placement) else { return }
+        guard let viewModel = lyricViewModel else { return }
+        updateEffectivePlacement()
+        guard let frame = calculateFrame(for: layoutModel.placement) else { return }
 
         layoutModel.menuBarHeight = frame.height
         let window = MenuBarOverlayWindow(contentRect: frame)
@@ -157,13 +186,11 @@ final class MenuBarOverlayManager {
             object: nil,
             queue: .main
         ) { [weak self] _ in
-            guard let self,
-                  let window = self.lyricWindow,
-                  let frame = self.calculateFrame(for: self.layoutModel.placement) else { return }
+            guard let self else { return }
+            self.scanID = nil
+            self.iconRects = []
+            self.refreshSpaceLayout(immediately: true)
             self.scanIcons()
-            self.layoutModel.menuBarHeight = frame.height
-            window.setFrame(frame, display: true)
-            window.setupTrackingArea()
         }
 
         // 데스크탑(Space) 전환 후 창이 뒤로 밀리거나 사라져 보이는 경우 재표시
@@ -172,7 +199,22 @@ final class MenuBarOverlayManager {
             object: nil,
             queue: .main
         ) { [weak self] _ in
-            self?.lyricWindow?.orderFrontRegardless()
+            guard let self else { return }
+            self.lyricWindow?.orderFrontRegardless()
+            self.refreshSpaceLayout()
+            self.scanIcons()
+
+            // 전환 도중에는 WindowServer 정보가 이전 화면을 가리킬 수 있다
+            self.spaceRecheck?.cancel()
+            let recheck = DispatchWorkItem { [weak self] in self?.refreshSpaceLayout() }
+            self.spaceRecheck = recheck
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.4, execute: recheck)
+        }
+        presentationObserver = NSApp.observe(\.currentSystemPresentationOptions, options: [.new]) { [weak self] _, _ in
+            DispatchQueue.main.async { [weak self] in
+                guard let self, self.lyricWindow != nil else { return }
+                self.refreshSpaceLayout()
+            }
         }
     }
 
@@ -233,6 +275,9 @@ final class MenuBarOverlayManager {
         lyricWindow = nil
         hostingView = nil
         defaultsObserver = nil
+        presentationObserver = nil
+        spaceRecheck?.cancel()
+        spaceRecheck = nil
         iconTimer = nil
         scanID = nil
         iconRects = []
@@ -254,14 +299,13 @@ final class MenuBarOverlayManager {
     private func calculateFullFrame() -> NSRect? {
         guard let screen = currentTargetScreen.screen else { return nil }
         let screenFrame = screen.frame
-        let visibleFrame = screen.visibleFrame
-        let menuBarHeight = screenFrame.maxY - visibleFrame.maxY
-        let overlayHeight = max(menuBarHeight, 24)
+        let overlayHeight = screen.menuBarOverlayHeight
         let verticalPosition = screenFrame.maxY - overlayHeight + 1
-        let bar = CGRect(x: screenFrame.minX,
-                         y: (NSScreen.screens.first?.frame.maxY ?? screenFrame.maxY) - screenFrame.maxY,
-                         width: screenFrame.width, height: overlayHeight)
-        let inset = autoFit ? MenuBarIconBounds.reservedWidth(in: bar, icons: iconRects, fallback: fallbackWidth) : 0
+        var bar = screen.quartzFrame
+        bar.size.height = overlayHeight
+        let inset = autoFit && !layoutModel.fillsHiddenFullscreen
+            ? MenuBarIconBounds.reservedWidth(in: bar, icons: iconRects, fallback: fallbackWidth)
+            : 0
         return NSRect(x: screenFrame.minX, y: verticalPosition, width: screenFrame.width - inset, height: overlayHeight)
     }
 
@@ -272,9 +316,7 @@ final class MenuBarOverlayManager {
         guard let screen = currentTargetScreen.screen else { return nil }
 
         let screenFrame = screen.frame
-        let visibleFrame = screen.visibleFrame
-        let menuBarHeight = screenFrame.maxY - visibleFrame.maxY
-        let overlayHeight = max(menuBarHeight, 24)
+        let overlayHeight = screen.menuBarOverlayHeight
         let verticalPosition = screenFrame.maxY - overlayHeight + 1
 
         // 노치 모서리 곡률과 자연스럽게 연결하기 위한 확장값
@@ -531,6 +573,7 @@ final class OverlayLayoutModel: ObservableObject {
     @Published var placement: LyricPlacement = .right
     @Published var alignment: LyricAlignment = .center
     @Published var menuBarHeight: CGFloat = 24
+    @Published var fillsHiddenFullscreen = false
 }
 
 // MARK: - Dock 배경 (Core Animation)

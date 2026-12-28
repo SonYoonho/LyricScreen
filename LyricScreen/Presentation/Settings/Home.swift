@@ -349,6 +349,7 @@ private struct BackgroundSettingsView: View {
     @AppStorage(SettingsKey.fullLyricsBackgroundFade) private var backgroundCover = SettingsDefault.fullLyricsBackgroundFade
     @AppStorage(SettingsKey.iconFallbackWidth) private var fallbackWidth = SettingsDefault.iconFallbackWidth
     @AppStorage(SettingsKey.fullLyricsAutoFit) private var isAutoFitEnabled = SettingsDefault.fullLyricsAutoFit
+    @AppStorage(SettingsKey.fillWhenFullscreenMenuHidden) private var fillsHiddenFullscreen = SettingsDefault.fillWhenFullscreenMenuHidden
     @AppStorage(SettingsKey.fullLyricsFadeLength) private var fadeLength = SettingsDefault.fullLyricsFadeLength
     @AppStorage(SettingsKey.albumColorMode) private var albumColorModeRaw = SettingsDefault.albumColorMode.rawValue
     @AppStorage(SettingsKey.darkColorIntro) private var isDarkIntroEnabled = SettingsDefault.darkColorIntro
@@ -398,17 +399,23 @@ private struct BackgroundSettingsView: View {
                     AudioCaptureSettings()
                 }
 
+                Section {
+                    Toggle("전체 화면에서 메뉴바가 숨겨지면 꽉 채우기", isOn: $fillsHiddenFullscreen)
+                } footer: {
+                    Text("전체 화면에서 macOS 메뉴바를 숨기도록 설정한 경우에만 적용됩니다. 끄면 평소 배치와 여백을 유지합니다.")
+                }
+
                 if isFull {
                     Section {
                         Toggle("메뉴바 아이콘에 맞춤", isOn: $isAutoFitEnabled)
                         if isAutoFitEnabled {
-                            SliderRow(title: "감지되지 않을 때 오른쪽 여백",
-                                      valueText: "\(Int(fallbackWidth.rounded())) pt",
-                                      value: $fallbackWidth, range: 120...900)
+                            SliderRow(title: "오른쪽 최소 여백",
+                                      valueText: "\(Int(max(fallbackWidth, SettingsDefault.iconFallbackWidth).rounded())) pt",
+                                      value: $fallbackWidth, range: SettingsDefault.iconFallbackWidth...900)
                         }
                     } footer: {
                         if isAutoFitEnabled {
-                            Text("가사와 배경이 오른쪽 아이콘 앞에서 끝납니다. macOS에서 아이콘 위치를 알려주지 않으면 위 여백을 사용합니다.")
+                            Text("아이콘이 일부만 감지돼도 오른쪽 여백을 남깁니다. 아이콘이 더 왼쪽에 있으면 여백을 넓힙니다.")
                         }
                     }
 

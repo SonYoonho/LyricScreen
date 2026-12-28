@@ -82,6 +82,7 @@ struct MenuBarOverlayView: View {
                 .animation(.spring(duration: 0.45), value: backgroundCover)
                 .animation(layoutAnimation, value: alignment)
                 .animation(layoutAnimation, value: placement)
+                .animation(layoutAnimation, value: layout.fillsHiddenFullscreen)
                 .animation(.spring(duration: 0.45), value: isAutoFitEnabled)
                 .animation(.spring(duration: 0.45), value: fadeLength)
                 .opacity(backgroundRevealed ? 1 : 0)
@@ -151,7 +152,7 @@ struct MenuBarOverlayView: View {
     /// full 모드에서 앨범 그라데이션이 실제로 그려질 영역 (마스크와 동일한 파라미터로 계산)
     /// 페이드 꼬리(clear 지점)까지 포함해, 꼬리에서도 앨범 색이 자연스럽게 사라진다.
     private var albumRegion: (fraction: CGFloat, alignment: Alignment)? {
-        guard placement.isFull else { return nil }
+        guard placement.isFull, !layout.fillsHiddenFullscreen else { return nil }
 
         let cover = CGFloat(min(max(backgroundCover, 0), 1))
         let transition = CGFloat(min(max(fadeLength, 0.05), 0.35))
@@ -178,7 +179,7 @@ struct MenuBarOverlayView: View {
     /// 자동(아이콘 맞춤): 창 너비에서 아이콘 영역을 이미 제외한 상태
     @ViewBuilder
     private var backgroundMask: some View {
-        if placement.isFull {
+        if placement.isFull, !layout.fillsHiddenFullscreen {
             let cover = CGFloat(min(max(backgroundCover, 0), 1))
             let transition = CGFloat(min(max(fadeLength, 0.05), 0.35))   // 페이드 길이 (설정 가능)
             let solidEnd = isAutoFitEnabled ? 1 - transition : 0.5 + 0.5 * cover
@@ -216,7 +217,7 @@ struct MenuBarOverlayView: View {
                 ], startPoint: .leading, endPoint: .trailing)
             }
         } else {
-            // left / right: 전체 불투명 (반대편은 창 자체가 없음)
+            // 한쪽 배치 또는 메뉴바가 숨겨진 전체 화면은 창 너비를 모두 채운다
             Rectangle().fill(Color.black)
         }
     }
