@@ -11,9 +11,9 @@ Please keep comments that explain constraints or trade-offs. Don't include secre
 
 By submitting original work, you agree to license it under GPL-3.0-only. Keep existing notices for third-party files and state the origin and license of any code you bring in.
 
-## Optional AI review
+## AI review
 
-Once CodeRabbit is enabled for this repository, post `@coderabbitai review` as a separate comment on a pull request. Automatic reviews are disabled. CodeRabbit comments are advisory; maintainers still decide whether to merge after CI passes.
+CodeRabbit reviews pull requests automatically. Its comments are advisory; maintainers decide whether to merge after CI passes.
 
 ## Build and test
 

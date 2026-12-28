@@ -24,11 +24,10 @@ Requires macOS 26 or later. The same installer works on Apple silicon and Intel 
 
 ```sh
 brew tap sonyoonho/lyricscreen-oss https://github.com/SonYoonho/LyricScreen
-brew trust --cask sonyoonho/lyricscreen-oss/lyricscreen
-brew install --cask lyricscreen
+brew install --cask sonyoonho/lyricscreen-oss/lyricscreen
 ```
 
-You only need to add and trust the tap once. If your Homebrew version doesn’t have `brew trust`, skip the second line.
+You only need to add the tap once.
 
 </details>
 
@@ -37,6 +36,8 @@ You only need to add and trust the tap once. If your Homebrew version doesn’t 
 ### Menu bar lyrics
 
 Lyrics change one line at a time as the song plays. The background takes its colors from the album cover.
+
+Hover over the lyrics to hide the overlay and use the menu bar underneath.
 
 ![Synced lyrics and an album-colored background next to the MacBook notch](docs/images/02-menu-bar-notch.gif)
 
@@ -61,10 +62,10 @@ Lyrics come from [LRCLIB](https://lrclib.net/). If you enable the audio-reactive
 LyricScreen doesn’t update itself.
 
 - **DMG:** Download the installer from the [latest release](https://github.com/SonYoonho/LyricScreen/releases/latest) and replace the existing app.
-- **Homebrew:** Run `brew update`, then `brew upgrade --cask lyricscreen`.
+- **Homebrew:** Run `brew update`, then `brew upgrade --cask sonyoonho/lyricscreen-oss/lyricscreen`.
 
 ## Contributing and license
 
 See the [contributing guide](CONTRIBUTING.md) for build instructions, tests, and pull requests.
 
-The source code is [GPL-3.0-only](LICENSE). The original 1.0 installer predates the source release and keeps its [bundled license](docs/1.0-binary-LICENSE.txt). The source license does not cover third-party lyrics or album artwork. See [third-party notices](NOTICE.md).
+Source code: [GPL-3.0-only](LICENSE) · [Notices](NOTICE.md).

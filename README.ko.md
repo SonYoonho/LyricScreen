@@ -24,11 +24,10 @@ macOS 26 이상에서 실행됩니다. Apple Silicon과 Intel Mac 모두 같은 
 
 ```sh
 brew tap sonyoonho/lyricscreen-oss https://github.com/SonYoonho/LyricScreen
-brew trust --cask sonyoonho/lyricscreen-oss/lyricscreen
-brew install --cask lyricscreen
+brew install --cask sonyoonho/lyricscreen-oss/lyricscreen
 ```
 
-Tap 추가와 신뢰 설정은 처음 한 번만 하면 됩니다. 사용 중인 Homebrew에 `brew trust`가 없다면 두 번째 줄은 건너뛰세요.
+Tap은 처음 한 번만 추가하면 됩니다.
 
 </details>
 
@@ -37,6 +36,8 @@ Tap 추가와 신뢰 설정은 처음 한 번만 하면 됩니다. 사용 중인
 ### 메뉴 막대 가사
 
 노래에 맞춰 가사가 한 줄씩 바뀝니다. 배경색은 앨범 커버에서 가져옵니다.
+
+가사 위에 포인터를 올리면 오버레이가 숨겨져 원래 메뉴 막대를 사용할 수 있습니다.
 
 ![맥북 노치 옆에 표시되는 가사와 앨범 배경](docs/images/02-menu-bar-notch.gif)
 
@@ -61,10 +62,10 @@ Dock 배경 확장을 켜면 앨범 커버에서 가져온 색이 Dock 뒤에도
 자동 업데이트는 지원하지 않습니다.
 
 - **DMG:** [최신 릴리스](https://github.com/SonYoonho/LyricScreen/releases/latest)에서 설치 파일을 내려받아 기존 앱을 교체하세요.
-- **Homebrew:** `brew update`를 실행한 뒤 `brew upgrade --cask lyricscreen`을 실행하세요.
+- **Homebrew:** `brew update`를 실행한 뒤 `brew upgrade --cask sonyoonho/lyricscreen-oss/lyricscreen`을 실행하세요.
 
 ## 개발과 라이선스
 
 빌드와 테스트, PR 제출 방법은 [기여 가이드](CONTRIBUTING.md)에 있습니다.
 
-소스 코드는 [GPL-3.0-only](LICENSE)로 배포합니다. 소스를 공개하기 전에 만든 1.0 설치 파일에는 [기존 사용 조건](docs/1.0-binary-LICENSE.txt)이 적용됩니다. 가사와 앨범 이미지는 이 소스 코드 라이선스의 대상이 아닙니다. 자세한 내용은 [서드파티 고지](NOTICE.md)를 참고하세요.
+소스 코드: [GPL-3.0-only](LICENSE) · [라이선스 고지](NOTICE.md).

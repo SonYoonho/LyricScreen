@@ -349,7 +349,6 @@ private struct BackgroundSettingsView: View {
     @AppStorage(SettingsKey.fullLyricsBackgroundFade) private var backgroundCover = SettingsDefault.fullLyricsBackgroundFade
     @AppStorage(SettingsKey.iconFallbackWidth) private var fallbackWidth = SettingsDefault.iconFallbackWidth
     @AppStorage(SettingsKey.fullLyricsAutoFit) private var isAutoFitEnabled = SettingsDefault.fullLyricsAutoFit
-    @AppStorage(SettingsKey.fillWhenFullscreenMenuHidden) private var fillsHiddenFullscreen = SettingsDefault.fillWhenFullscreenMenuHidden
     @AppStorage(SettingsKey.fullLyricsFadeLength) private var fadeLength = SettingsDefault.fullLyricsFadeLength
     @AppStorage(SettingsKey.albumColorMode) private var albumColorModeRaw = SettingsDefault.albumColorMode.rawValue
     @AppStorage(SettingsKey.darkColorIntro) private var isDarkIntroEnabled = SettingsDefault.darkColorIntro
@@ -397,12 +396,6 @@ private struct BackgroundSettingsView: View {
 
                 if isReactive {
                     AudioCaptureSettings()
-                }
-
-                Section {
-                    Toggle("전체 화면에서 메뉴바가 숨겨지면 꽉 채우기", isOn: $fillsHiddenFullscreen)
-                } footer: {
-                    Text("전체 화면에서 macOS 메뉴바를 숨기도록 설정한 경우에만 적용됩니다. 끄면 평소 배치와 여백을 유지합니다.")
                 }
 
                 if isFull {
