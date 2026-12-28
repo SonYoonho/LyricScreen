@@ -10,4 +10,4 @@ For future builds from this repository:
 4. Package the app and an Applications link in a DMG. Verify the image, calculate its SHA-256 and attach it to the GitHub release. Keep the exact corresponding source available via the matching tag and include the source link in the release notes.
 5. Attach the DMG as `LyricScreen.dmg` so the README's latest-release download links remain stable. Update `Casks/lyricscreen.rb` with the new version and checksum. Test downloading and installing the released cask before announcing it.
 
-The app contains no auto-update client. Homebrew users can use `brew upgrade --cask lyricscreen`. Do not publish signing keys, notarization credentials, or build output to the source tree.
+The app contains no auto-update client. Homebrew users can use `brew upgrade --cask sonyoonho/lyricscreen-oss/lyricscreen`. Do not publish signing keys, notarization credentials, or build output to the source tree.

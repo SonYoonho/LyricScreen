@@ -1,6 +1,6 @@
 cask "lyricscreen" do
-  version "1.0.1"
-  sha256 "ab869882422c0f5b5dac20677f9faf74c5a7e2990877ce599e90c7fd94aa0760"
+  version "1.0.2"
+  sha256 "33907ef279b8ca423b420db56b1d799426c4023754b23e4f19f9c8aaec1c0496"
 
   url "https://github.com/SonYoonho/LyricScreen/releases/download/v#{version}/LyricScreen.dmg"
   name "LyricScreen"

@@ -148,7 +148,6 @@ enum SettingsKey {
     static let fullLyricsBackgroundFade = "fullLyricsBackgroundFade"
     static let iconFallbackWidth = "iconFallbackWidth"
     static let fullLyricsAutoFit = "fullLyricsAutoFit"
-    static let fillWhenFullscreenMenuHidden = "fillWhenFullscreenMenuHidden"
     static let fullLyricsFadeLength = "fullLyricsFadeLength"
     static let albumColorMode = "albumColorMode"
     static let darkColorIntro = "darkColorIntro"
@@ -165,7 +164,6 @@ enum SettingsDefault {
     static let lyricBlurEnabled = true
     static let fullLyricsBackgroundFade: Double = 0.65
     static let fullLyricsAutoFit = true
-    static let fillWhenFullscreenMenuHidden = true
     static let iconFallbackWidth = 420.0
     static let fullLyricsFadeLength: Double = 0.16
     static let albumColorMode = AlbumColorMode.dominant
