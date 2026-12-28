@@ -2,7 +2,7 @@
 <h1 align="center">LyricScreen</h1>
 
 <p align="center">
-  <a href="https://github.com/SonYoonho/LyricScreen/releases/download/v1.0.0/LyricScreen-1.0.0-universal.dmg"><strong>macOS용 다운로드</strong></a> ·
+  <a href="https://github.com/SonYoonho/LyricScreen/releases/latest/download/LyricScreen.dmg"><strong>macOS용 다운로드</strong></a> ·
   <a href="https://github.com/SonYoonho/LyricScreen/releases">릴리스</a> ·
   <a href="README.md">English</a>
 </p>
@@ -15,7 +15,7 @@ LyricScreen은 재생 중인 곡의 가사를 Mac의 메뉴 막대에 한 줄씩
 
 macOS 26 이상에서 실행됩니다. Apple Silicon과 Intel Mac 모두 같은 설치 파일을 사용합니다.
 
-1. [설치 파일(DMG)](https://github.com/SonYoonho/LyricScreen/releases/download/v1.0.0/LyricScreen-1.0.0-universal.dmg)을 내려받아 엽니다.
+1. [설치 파일(DMG)](https://github.com/SonYoonho/LyricScreen/releases/latest/download/LyricScreen.dmg)을 내려받아 엽니다.
 2. LyricScreen을 **응용 프로그램** 폴더로 옮긴 뒤 앱을 열고 음악을 틉니다.
 3. 표시 방식을 바꾸려면 메뉴 막대의 음표 아이콘에서 **설정 열기…**를 선택합니다.
 

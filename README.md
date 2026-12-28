@@ -2,7 +2,7 @@
 <h1 align="center">LyricScreen</h1>
 
 <p align="center">
-  <a href="https://github.com/SonYoonho/LyricScreen/releases/download/v1.0.0/LyricScreen-1.0.0-universal.dmg"><strong>Download for macOS</strong></a> ·
+  <a href="https://github.com/SonYoonho/LyricScreen/releases/latest/download/LyricScreen.dmg"><strong>Download for macOS</strong></a> ·
   <a href="https://github.com/SonYoonho/LyricScreen/releases">Releases</a> ·
   <a href="README.ko.md">한국어</a>
 </p>
@@ -15,7 +15,7 @@ LyricScreen displays synced lyrics one line at a time in your Mac’s menu bar. 
 
 Requires macOS 26 or later. The same installer works on Apple silicon and Intel Macs. The app interface is in Korean.
 
-1. [Download and open the DMG](https://github.com/SonYoonho/LyricScreen/releases/download/v1.0.0/LyricScreen-1.0.0-universal.dmg).
+1. [Download and open the DMG](https://github.com/SonYoonho/LyricScreen/releases/latest/download/LyricScreen.dmg).
 2. Drag LyricScreen to **Applications**, open it, and play a song.
 3. To change the display, click the music note in the menu bar and choose **설정 열기…**.
 
