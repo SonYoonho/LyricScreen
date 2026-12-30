@@ -59,10 +59,9 @@ Dock 배경 확장을 켜면 앨범 커버에서 가져온 색이 Dock 뒤에도
 
 ## 업데이트
 
-자동 업데이트는 지원하지 않습니다.
+1.0.3부터 메뉴 막대의 LyricScreen 아이콘에서 **업데이트 확인…**을 선택할 수 있습니다. 자동 확인과 자동 설치는 설정 → 정보에서 켜거나 끌 수 있으며, 자동 설치는 기본으로 꺼져 있습니다.
 
-- **DMG:** [최신 릴리스](https://github.com/SonYoonho/LyricScreen/releases/latest)에서 설치 파일을 내려받아 기존 앱을 교체하세요.
-- **Homebrew:** `brew update`를 실행한 뒤 `brew upgrade --cask sonyoonho/lyricscreen-oss/lyricscreen`을 실행하세요.
+1.0.2 이하를 쓰고 있다면 [최신 릴리스](https://github.com/SonYoonho/LyricScreen/releases/latest)에서 앱을 받아 기존 앱을 교체하세요. Homebrew로 설치했다면 `brew update`를 실행한 뒤 `brew upgrade --cask sonyoonho/lyricscreen-oss/lyricscreen`을 실행하세요.
 
 ## 개발과 라이선스
 
