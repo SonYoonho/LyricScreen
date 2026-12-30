@@ -1,13 +1,32 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?><!-- sparkle-sign-warning:
+<?xml version="1.0" standalone="yes"?><!-- sparkle-sign-warning:
 IMPORTANT: This file was signed by Sparkle. Any modifications to this file requires re-signing this file with generate_appcast or sign_update! The signed signature will be embedded at the end of this file.
 --><rss xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle" version="2.0">
     <channel>
         <title>LyricScreen</title>
-        <link>https://github.com/SonYoonho/LyricScreen</link>
-        <language>en</language>
         <sparkle:bundleIdentifier>com.yoonho.LyricScreen</sparkle:bundleIdentifier>
+        <item>
+            <title>1.0.3</title>
+            <pubDate>Wed, 30 Dec 2026 15:50:57 +0900</pubDate>
+            <sparkle:fullReleaseNotesLink>https://github.com/SonYoonho/LyricScreen/releases</sparkle:fullReleaseNotesLink>
+            <sparkle:version>6</sparkle:version>
+            <sparkle:shortVersionString>1.0.3</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
+            <description sparkle:format="markdown"><![CDATA[## What's new
+
+- Choose 업데이트 확인… (Check for Updates…) from the LyricScreen menu. Automatic checks and installation can be configured in 설정 (Settings) → 정보 (About).
+- Improved how the settings window appears and comes to the front.
+
+## 업데이트
+
+- 메뉴 막대에서 새 버전을 확인할 수 있습니다. 자동 확인과 자동 설치는 설정 → 정보에서 선택할 수 있습니다.
+- 설정 창이 열리고 앞으로 표시되는 방식을 개선했습니다.
+
+1.0.2 or earlier needs a one-time manual update using the DMG or Homebrew. / 1.0.2 이하에서는 DMG나 Homebrew로 한 번 직접 업데이트해야 합니다.
+]]></description>
+            <enclosure url="https://github.com/SonYoonho/LyricScreen/releases/download/v1.0.3/LyricScreen.dmg" length="3974154" type="application/octet-stream" sparkle:edSignature="+Mx/uLUM4fFgV1qdt3KBeK/4eBG+3qOoPqJ/XBSUZvXrTxdfMwthHK2V1fLiLfwJrRi3xL/nnl9MrqbJcckmDA=="></enclosure>
+        </item>
     </channel>
 </rss><!-- sparkle-signatures:
-edSignature: QapbKk3P4352aUD5FNB0JL3o4V1vle5qzue6bmDVCYWQ82an4bU3RQwTOhiXxZlJBeuYCuZMkvznFoQszq10Bw==
-length: 627
+edSignature: R58NzvLjl93+EIUx5323r4UBVyj0KyynSySSFlMJzAI8Pv7AS7uGtfRXlZx4CDJn+CevK8wkI9FoqpwouiubBw==
+length: 1998
 -->
