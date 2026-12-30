@@ -41,16 +41,36 @@ xcodebuild "${project[@]}" \
 xcodebuild -exportArchive -archivePath "$archive" -exportPath "$exported" -exportOptionsPlist "$options"
 app="$exported/LyricScreen.app"
 [[ -d "$app" ]] || { echo "Exported app not found" >&2; exit 1; }
-codesign --verify --deep --strict --verbose=2 "$app"
 adapter="$app/Contents/Resources/MediaRemoteAdapter/MediaRemoteAdapter.framework/MediaRemoteAdapter"
 sparkle="$app/Contents/Frameworks/Sparkle.framework"
 [[ -f "$adapter" ]] || { echo "MediaRemote adapter missing" >&2; exit 1; }
 [[ -d "$sparkle" ]] || { echo "Sparkle framework missing" >&2; exit 1; }
 [[ -f "$app/Contents/Resources/Sparkle-LICENSE.txt" ]]
+has_developer_id_signature() {
+    local details
+    details="$(codesign -dvvv "$1" 2>&1)" || return 1
+    grep -q '^Authority=Developer ID Application:' <<< "$details" &&
+        grep -q "^TeamIdentifier=$team$" <<< "$details"
+}
+
+# Export signs standard nested code but can leave the Mach-O adapter under
+# Resources ad-hoc signed. Inspect the export before changing any signatures.
+has_developer_id_signature "$app" || { echo "Exported app does not have the expected Developer ID signature" >&2; exit 1; }
+has_developer_id_signature "$sparkle" || { echo "Sparkle does not have the expected Developer ID signature" >&2; exit 1; }
+if ! has_developer_id_signature "$adapter" || ! codesign --verify --strict "$adapter"; then
+    identity="$(codesign -dvvv "$app" 2>&1 | sed -n 's/^Authority=\(Developer ID Application:.*\)$/\1/p' | head -n 1)"
+    [[ -n "$identity" ]] || { echo "Developer ID Application identity not found" >&2; exit 1; }
+    codesign --force --sign "$identity" --timestamp --options runtime "$adapter"
+    # Resources are sealed by the outer app signature; sign the outer app last.
+    # Preserve its identifier, requirements, and entitlements.
+    codesign --force --sign "$identity" --timestamp --options runtime \
+        --preserve-metadata=identifier,requirements,entitlements,flags "$app"
+fi
+
+codesign --verify --strict --verbose=2 "$adapter"
+codesign --verify --deep --strict --verbose=2 "$app"
 for binary in "$app" "$adapter" "$sparkle"; do
-    details="$(codesign -dvvv "$binary" 2>&1)"
-    grep -q '^Authority=Developer ID Application:' <<< "$details"
-    grep -q "^TeamIdentifier=$team$" <<< "$details"
+    has_developer_id_signature "$binary" || { echo "Unexpected signature: $binary" >&2; exit 1; }
 done
 for architecture in arm64 x86_64; do
     xcrun lipo -verify_arch "$architecture" "$app/Contents/MacOS/LyricScreen"

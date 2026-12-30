@@ -527,6 +527,9 @@ private struct AboutSettingsView: View {
                 if let installedVersion = updates.installedVersion {
                     Label("\(installedVersion) 버전으로 업데이트했습니다.", systemImage: "checkmark.circle.fill")
                 }
+                if let availableVersion = updates.availableVersionAfterInstallation {
+                    Label("\(availableVersion) 버전으로 업데이트할 수 있습니다.", systemImage: "arrow.down.circle")
+                }
                 HStack {
                     Button("업데이트 확인…", action: updates.checkForUpdates)
                         .disabled(!updates.canCheck || updates.checkingInSettings)

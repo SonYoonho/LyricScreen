@@ -13,12 +13,14 @@ final class AppUpdates: NSObject, NSApplicationDelegate, SPUUpdaterDelegate, Obs
     @Published private(set) var checkingInSettings = false
     @Published private(set) var startupError: String?
     @Published private(set) var requestedSettingsCheck = false
+    @Published private(set) var availableVersionAfterInstallation: String?
 
     private static let pendingBuildKey = "SparklePendingInstalledBuild"
     let installedVersion: String?
     private var verifyingInstallation = false
     private var settingsAreOpen = false
     private var installationCheckResult: (any Error)?
+    private var foundInstallationUpdateVersion: String?
     private var cancelCheck: (() -> Void)?
 
     private lazy var userDriver: SettingsUpdateDriver = {
@@ -73,6 +75,7 @@ final class AppUpdates: NSObject, NSApplicationDelegate, SPUUpdaterDelegate, Obs
     func checkForUpdates() {
         requestedSettingsCheck = false
         guard updater.canCheckForUpdates, !checkingInSettings else { return }
+        availableVersionAfterInstallation = nil
         updater.checkForUpdates()
     }
 
@@ -119,9 +122,19 @@ final class AppUpdates: NSObject, NSApplicationDelegate, SPUUpdaterDelegate, Obs
         UserDefaults.standard.set(item.versionString, forKey: Self.pendingBuildKey)
     }
 
+    func updater(_ updater: SPUUpdater, didFindValidUpdate item: SUAppcastItem) {
+        if verifyingInstallation {
+            foundInstallationUpdateVersion = item.displayVersionString
+        }
+    }
+
     func updater(_ updater: SPUUpdater, didFinishUpdateCycleFor updateCheck: SPUUpdateCheck, error: (any Error)?) {
         if verifyingInstallation, updateCheck == .updateInformation {
             verifyingInstallation = false
+            // A probing check finding a valid update completes without an error.
+            // Keep that result separately so Settings can show the next version.
+            availableVersionAfterInstallation = error == nil ? foundInstallationUpdateVersion : nil
+            foundInstallationUpdateVersion = nil
             installationCheckResult = error
             showInstallationCheckResultIfReady()
         }

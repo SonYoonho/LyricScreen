@@ -59,7 +59,7 @@ Lyrics come from [LRCLIB](https://lrclib.net/). If you enable the audio-reactive
 
 ## Updates
 
-From 1.0.3, choose **Check for Updates…** from the LyricScreen menu. You can turn on automatic checks and installation in Settings → About. Automatic installation is off by default.
+From 1.0.3, choose **업데이트 확인… (Check for Updates…)** from the LyricScreen menu. You can turn on automatic checks and installation in 설정 (Settings) → 정보 (About). Automatic installation is off by default.
 
 Updating from 1.0.2 or earlier? Replace the app with the [latest release](https://github.com/SonYoonho/LyricScreen/releases/latest), or run `brew update` followed by `brew upgrade --cask sonyoonho/lyricscreen-oss/lyricscreen` if you installed with Homebrew.
 
