@@ -48,7 +48,14 @@ enum SettingsCategory: String, CaseIterable, Identifiable {
 
 struct Home: View {
     @ObservedObject var coordinator: AppCoordinator
-    @State private var selection: SettingsCategory? = .display
+    @ObservedObject var updates: AppUpdates
+    @State private var selection: SettingsCategory?
+
+    init(coordinator: AppCoordinator, updates: AppUpdates) {
+        self.coordinator = coordinator
+        self.updates = updates
+        _selection = State(initialValue: updates.installedVersion == nil ? .display : .about)
+    }
 
     var body: some View {
         NavigationSplitView {
@@ -68,6 +75,11 @@ struct Home: View {
         }
         .tint(accent)
         .frame(minWidth: 590, minHeight: 470)
+        .onChange(of: updates.requestedSettingsCheck, initial: true) { _, requested in
+            guard requested else { return }
+            selection = .about
+            updates.checkForUpdates()
+        }
     }
 
     @ViewBuilder
@@ -76,7 +88,7 @@ struct Home: View {
         case .display:    DisplaySettingsView(coordinator: coordinator)
         case .lyrics:     LyricsSettingsView(coordinator: coordinator)
         case .background: BackgroundSettingsView(coordinator: coordinator)
-        case .about:      AboutSettingsView()
+        case .about:      AboutSettingsView(updates: updates)
         }
     }
 
@@ -481,6 +493,8 @@ private struct AudioCaptureSettings: View {
 // MARK: - 정보
 
 private struct AboutSettingsView: View {
+    @ObservedObject var updates: AppUpdates
+    @State private var showsUpdateProgress = false
     private var appName: String {
         Bundle.main.object(forInfoDictionaryKey: "CFBundleName") as? String ?? "LyricScreen"
     }
@@ -509,6 +523,32 @@ private struct AboutSettingsView: View {
                 .padding(.vertical, 16)
             }
 
+            Section("업데이트") {
+                if let installedVersion = updates.installedVersion {
+                    Label("\(installedVersion) 버전으로 업데이트했습니다.", systemImage: "checkmark.circle.fill")
+                }
+                HStack {
+                    Button("업데이트 확인…", action: updates.checkForUpdates)
+                        .disabled(!updates.canCheck || updates.checkingInSettings)
+                    Spacer()
+                    if showsUpdateProgress && updates.checkingInSettings {
+                        ProgressView("업데이트 확인 중…")
+                            .controlSize(.small)
+                        Button("취소", action: updates.cancelUpdateCheck)
+                    }
+                }
+                if let error = updates.startupError {
+                    Text(error).foregroundStyle(.secondary)
+                }
+                Toggle("업데이트 자동 확인", isOn: Binding(
+                    get: { updates.automaticallyChecks }, set: updates.setAutomaticallyChecks
+                ))
+                Toggle("업데이트 자동 설치", isOn: Binding(
+                    get: { updates.automaticallyInstalls }, set: updates.setAutomaticallyInstalls
+                ))
+                .disabled(!updates.automaticallyChecks)
+            }
+
             Section("도움말") {
                 Link("릴리스 확인", destination: URL(string: "https://github.com/SonYoonho/LyricScreen/releases")!)
                 Link("문제 신고", destination: URL(string: "https://github.com/SonYoonho/LyricScreen/issues")!)
@@ -517,5 +557,16 @@ private struct AboutSettingsView: View {
             }
         }
         .formStyle(.grouped)
+        .task(id: updates.checkingInSettings) {
+            showsUpdateProgress = false
+            guard updates.checkingInSettings else { return }
+            do {
+                try await Task.sleep(for: .milliseconds(350))
+            } catch {
+                return
+            }
+            guard !Task.isCancelled, updates.checkingInSettings else { return }
+            showsUpdateProgress = true
+        }
     }
 }

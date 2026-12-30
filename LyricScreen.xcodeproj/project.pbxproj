@@ -21,6 +21,10 @@
 		D8AA000000000000000000C1 /* LRCLIBService.swift in Sources */ = {isa = PBXBuildFile; fileRef = D8AA000000000000000000B1 /* LRCLIBService.swift */; };
 		D8AA000000000000000000C2 /* AudioLevelService.swift in Sources */ = {isa = PBXBuildFile; fileRef = D8AA000000000000000000B2 /* AudioLevelService.swift */; };
 		D8AA000000000000000000C3 /* WelcomeAnimation.swift in Sources */ = {isa = PBXBuildFile; fileRef = D8AA000000000000000000B3 /* WelcomeAnimation.swift */; };
+		D8AA000000000000000000C4 /* Sparkle in Frameworks */ = {isa = PBXBuildFile; productRef = D8AA000000000000000000E2 /* Sparkle */; };
+		D8AA000000000000000000C5 /* AppUpdates.swift in Sources */ = {isa = PBXBuildFile; fileRef = D8AA000000000000000000B5 /* AppUpdates.swift */; };
+		D8AA000000000000000000C7 /* SettingsUpdateDriver.swift in Sources */ = {isa = PBXBuildFile; fileRef = D8AA000000000000000000B7 /* SettingsUpdateDriver.swift */; };
+		D8AA000000000000000000C6 /* Sparkle-LICENSE.txt in Resources */ = {isa = PBXBuildFile; fileRef = D8AA000000000000000000B6 /* Sparkle-LICENSE.txt */; };
 		D8D800022D9BB00100000002 /* DisplayMode.swift in Sources */ = {isa = PBXBuildFile; fileRef = D8D800012D9BB00100000001 /* DisplayMode.swift */; };
 		D8D800042D9BB00100000003 /* AppCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = D8D800032D9BB00100000003 /* AppCoordinator.swift */; };
 		D8D800082D9BB00100000008 /* MenuBarOverlayWindow.swift in Sources */ = {isa = PBXBuildFile; fileRef = D8D800072D9BB00100000007 /* MenuBarOverlayWindow.swift */; };
@@ -48,6 +52,9 @@
 		D8AA000000000000000000B1 /* LRCLIBService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LRCLIBService.swift; sourceTree = "<group>"; };
 		D8AA000000000000000000B2 /* AudioLevelService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioLevelService.swift; sourceTree = "<group>"; };
 		D8AA000000000000000000B3 /* WelcomeAnimation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WelcomeAnimation.swift; sourceTree = "<group>"; };
+		D8AA000000000000000000B5 /* AppUpdates.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppUpdates.swift; sourceTree = "<group>"; };
+		D8AA000000000000000000B7 /* SettingsUpdateDriver.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsUpdateDriver.swift; sourceTree = "<group>"; };
+		D8AA000000000000000000B6 /* Sparkle-LICENSE.txt */ = {isa = PBXFileReference; lastKnownFileType = text; name = "Sparkle-LICENSE.txt"; path = "docs/licenses/Sparkle-LICENSE.txt"; sourceTree = SOURCE_ROOT; };
 		D8D800012D9BB00100000001 /* DisplayMode.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DisplayMode.swift; sourceTree = "<group>"; };
 		D8D800032D9BB00100000003 /* AppCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppCoordinator.swift; sourceTree = "<group>"; };
 		D8D800072D9BB00100000007 /* MenuBarOverlayWindow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuBarOverlayWindow.swift; sourceTree = "<group>"; };
@@ -65,6 +72,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				D8FBBEBE2C5FC5BE009E51E9 /* MediaPlayer.framework in Frameworks */,
+				D8AA000000000000000000C4 /* Sparkle in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -78,6 +86,7 @@
 				D812DA7D2C5F53B300655FD9 /* Products */,
 				D8FBBEB52C5F596E009E51E9 /* Frameworks */,
 				D81A31B5301047C3004B2796 /* LyricScreen.icon */,
+				D8AA000000000000000000B6 /* Sparkle-LICENSE.txt */,
 			);
 			sourceTree = "<group>";
 		};
@@ -129,6 +138,8 @@
 			children = (
 				D812DA7F2C5F53B300655FD9 /* LyricScreenApp.swift */,
 				D8D800032D9BB00100000003 /* AppCoordinator.swift */,
+				D8AA000000000000000000B5 /* AppUpdates.swift */,
+				D8AA000000000000000000B7 /* SettingsUpdateDriver.swift */,
 			);
 			path = App;
 			sourceTree = "<group>";
@@ -224,6 +235,7 @@
 			);
 			name = LyricScreen;
 			packageProductDependencies = (
+				D8AA000000000000000000E2 /* Sparkle */,
 			);
 			productName = LyricScreen;
 			productReference = D812DA7C2C5F53B300655FD9 /* LyricScreen.app */;
@@ -254,6 +266,7 @@
 			);
 			mainGroup = D812DA732C5F53B300655FD9;
 			packageReferences = (
+				D8AA000000000000000000E1 /* XCRemoteSwiftPackageReference "Sparkle" */,
 			);
 			productRefGroup = D812DA7D2C5F53B300655FD9 /* Products */;
 			projectDirPath = "";
@@ -272,6 +285,7 @@
 				D812DA872C5F53B400655FD9 /* Preview Assets.xcassets in Resources */,
 				D812DA842C5F53B400655FD9 /* Assets.xcassets in Resources */,
 				D81A31B6301047C3004B2796 /* LyricScreen.icon in Resources */,
+				D8AA000000000000000000C6 /* Sparkle-LICENSE.txt in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -317,6 +331,8 @@
 				D8E1209B3035010000000002 /* AlbumBackgroundMotion.swift in Sources */,
 				D84F0E0E2C8380B900615B37 /* LyricsView.swift in Sources */,
 				D812DA802C5F53B300655FD9 /* LyricScreenApp.swift in Sources */,
+				D8AA000000000000000000C5 /* AppUpdates.swift in Sources */,
+				D8AA000000000000000000C7 /* SettingsUpdateDriver.swift in Sources */,
 				D8D800022D9BB00100000002 /* DisplayMode.swift in Sources */,
 				D8D800042D9BB00100000003 /* AppCoordinator.swift in Sources */,
 				D8D800082D9BB00100000008 /* MenuBarOverlayWindow.swift in Sources */,
@@ -326,6 +342,25 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		D8AA000000000000000000E1 /* XCRemoteSwiftPackageReference "Sparkle" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/sparkle-project/Sparkle";
+			requirement = {
+				kind = exactVersion;
+				version = 2.11.1;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		D8AA000000000000000000E2 /* Sparkle */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = D8AA000000000000000000E1 /* XCRemoteSwiftPackageReference "Sparkle" */;
+			productName = Sparkle;
+		};
+/* End XCSwiftPackageProductDependency section */
 
 /* Begin XCBuildConfiguration section */
 		D812DA892C5F53B400655FD9 /* Debug */ = {
@@ -457,7 +492,7 @@
 				CODE_SIGNING_REQUIRED = NO;
 				CODE_SIGN_STYLE = Manual;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 5;
+				CURRENT_PROJECT_VERSION = 6;
 				DEAD_CODE_STRIPPING = YES;
 				DEVELOPMENT_ASSET_PATHS = "\"LyricScreen/Preview Content\"";
 				ENABLE_HARDENED_RUNTIME = NO;
@@ -471,7 +506,7 @@
 					"@executable_path/../Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 26.0;
-				MARKETING_VERSION = 1.0.2;
+				MARKETING_VERSION = 1.0.3;
 				PRODUCT_BUNDLE_IDENTIFIER = com.yoonho.LyricScreen;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = YES;
@@ -487,7 +522,7 @@
 				CODE_SIGN_ENTITLEMENTS = LyricScreen/LyricScreen.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 5;
+				CURRENT_PROJECT_VERSION = 6;
 				DEAD_CODE_STRIPPING = YES;
 				DEVELOPMENT_ASSET_PATHS = "\"LyricScreen/Preview Content\"";
 				ENABLE_HARDENED_RUNTIME = YES;
@@ -501,7 +536,7 @@
 					"@executable_path/../Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 26.0;
-				MARKETING_VERSION = 1.0.2;
+				MARKETING_VERSION = 1.0.3;
 				PRODUCT_BUNDLE_IDENTIFIER = com.yoonho.LyricScreen;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = YES;

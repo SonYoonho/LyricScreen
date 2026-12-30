@@ -2,6 +2,8 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
+	<key>CFBundleAllowMixedLocalizations</key>
+	<true/>
 	<key>LSUIElement</key>
 	<true/>
 	<key>NSAppleEventsUsageDescription</key>
@@ -12,5 +14,19 @@
 	<true/>
 	<key>NSAudioCaptureUsageDescription</key>
 	<string>재생 중인 음악의 소리 크기에 맞춰 배경 효과를 반응시키기 위해 시스템 오디오 레벨을 측정합니다.</string>
+	<key>SUFeedURL</key>
+	<string>https://raw.githubusercontent.com/SonYoonho/LyricScreen/main/updates/appcast.xml</string>
+	<key>SUPublicEDKey</key>
+	<string>4KlznGhaYHwdl+ZVhnuHd/dTO7hNf8Bwd9Y3QtMPA2U=</string>
+	<key>SUAutomaticallyUpdate</key>
+	<false/>
+	<key>SUVerifyUpdateBeforeExtraction</key>
+	<true/>
+	<key>SURequireSignedFeed</key>
+	<true/>
+	<key>SURequireFeedBundleIdentifier</key>
+	<true/>
+	<key>SUAllowsPackageUpdates</key>
+	<false/>
 </dict>
 </plist>

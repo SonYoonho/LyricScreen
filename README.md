@@ -59,10 +59,9 @@ Lyrics come from [LRCLIB](https://lrclib.net/). If you enable the audio-reactive
 
 ## Updates
 
-LyricScreen doesn’t update itself.
+From 1.0.3, choose **Check for Updates…** from the LyricScreen menu. You can turn on automatic checks and installation in Settings → About. Automatic installation is off by default.
 
-- **DMG:** Download the installer from the [latest release](https://github.com/SonYoonho/LyricScreen/releases/latest) and replace the existing app.
-- **Homebrew:** Run `brew update`, then `brew upgrade --cask sonyoonho/lyricscreen-oss/lyricscreen`.
+Updating from 1.0.2 or earlier? Replace the app with the [latest release](https://github.com/SonYoonho/LyricScreen/releases/latest), or run `brew update` followed by `brew upgrade --cask sonyoonho/lyricscreen-oss/lyricscreen` if you installed with Homebrew.
 
 ## Contributing and license
 
