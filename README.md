@@ -37,7 +37,7 @@ You only need to add the tap once.
 
 Lyrics change one line at a time as the song plays. The background takes its colors from the album cover.
 
-Hover over the lyrics to hide the overlay and use the menu bar underneath.
+Hovering over the lyrics temporarily hides the overlay, revealing the menus and icons underneath.
 
 ![Synced lyrics and an album-colored background next to the MacBook notch](docs/images/02-menu-bar-notch.gif)
 
